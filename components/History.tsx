@@ -7,6 +7,8 @@ export default function History({ art }: { art: React.ReactNode[] }) {
   const track = useRef<HTMLOListElement>(null);
   const rail = useRef<HTMLOListElement>(null);
   const [current, setCurrent] = useState(0);
+  const [picture, setPicture] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   const last = HISTORY.length - 1;
 
   const go = (i: number) => {
@@ -24,6 +26,20 @@ export default function History({ art }: { art: React.ReactNode[] }) {
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Links such as /#history-gittron open that slide.
+  useEffect(() => {
+    const open = () => {
+      const i = HISTORY.findIndex((h) => location.hash === `#history-${h.id}`);
+      if (i < 0) return;
+      const el = track.current!;
+      el.scrollTo({ left: i * el.clientWidth, behavior: "instant" });
+      box.current!.scrollIntoView();
+    };
+    open();
+    addEventListener("hashchange", open);
+    return () => removeEventListener("hashchange", open);
+  }, []);
+
   useEffect(() => {
     const el = rail.current!;
     const stop = el.children[current] as HTMLElement;
@@ -33,6 +49,8 @@ export default function History({ art }: { art: React.ReactNode[] }) {
   return (
     <div
       className="slideshow"
+      ref={box}
+      data-view={picture ? "picture" : "text"}
       role="group"
       aria-roledescription="carousel"
       aria-label="Odyssy history"
@@ -54,6 +72,10 @@ export default function History({ art }: { art: React.ReactNode[] }) {
           </li>
         ))}
       </ol>
+      <p className="view-switch">
+        <span>{current + 1} of {HISTORY.length}</span>
+        <button type="button" onClick={() => setPicture(!picture)}>{picture ? "Show as text art" : "Show as pictures"}</button>
+      </p>
       <div className="slide-controls">
         <button type="button" onClick={() => go(current - 1)} disabled={current === 0} aria-label="Previous">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>

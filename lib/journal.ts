@@ -17,11 +17,9 @@ export type Post = {
   sample: boolean;
   minutes: number;
   body: string;
-  /** Position counted from the oldest entry; drives the cover art. */
-  index: number;
 };
 
-function read(file: string): Omit<Post, "index"> {
+function read(file: string): Post {
   const { data, content } = matter(fs.readFileSync(path.join(DIR, file), "utf8"));
   for (const key of ["title", "summary", "date", "kind"]) {
     if (!data[key]) throw new Error(`content/journal/${file}: missing "${key}"`);
@@ -47,8 +45,7 @@ export function getPosts(): Post[] {
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
     .map(read)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map((post, i, all) => ({ ...post, index: all.length - 1 - i }));
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug);

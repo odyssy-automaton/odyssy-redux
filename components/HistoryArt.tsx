@@ -1,4 +1,5 @@
 import { COLORS } from "@/lib/site";
+import AsciiPicture from "./AsciiPicture";
 import Prism from "./Prism";
 
 const { deep, purple, yellow, crimson, lavender, sand, cream } = COLORS;
@@ -72,18 +73,18 @@ function RaidGuildArt() {
 
 const photo = (file: string, className?: string) => <img src={`/history/${file}`} alt="" loading="lazy" className={className} />;
 
-export default function HistoryArt({ id }: { id: string }) {
+export default function HistoryArt({ id, name }: { id: string; name: string }) {
   const art: Record<string, React.ReactNode> = {
     odyssy: <OdyssyArt />,
     gittron: photo("gittron.webp"),
     metacartel: photo("metacartel.webp"),
     daohaus: <DaohausArt />,
-    raidguild: <RaidGuildArt />,
+    raidguild: RaidGuildArt(),
     moloch3: photo("moloch-v3.webp"),
     publicnouns: photo("public-nouns.png", "pixels"),
     openmachine: photo("open-machine.webp"),
     guildguild: photo("guild-guild.webp"),
     superprism: <Prism />,
   };
-  return <div className={`art art-${id}`} aria-hidden="true">{art[id]}</div>;
+  return <AsciiPicture word={name} live={id === "superprism"} focus={id === "openmachine" ? [0.45, 0.33, 3] : undefined}>{art[id]}</AsciiPicture>;
 }

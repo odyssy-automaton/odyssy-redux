@@ -1,66 +1,45 @@
-import { COLORS } from "@/lib/site";
-import { Bundle, elbow, Jack, Leds } from "./cables";
+const C = ({ c, children }: { c: string; children: React.ReactNode }) => <b style={{ color: `var(--${c})` }}>{children}</b>;
 
-const { deep, purple, yellow, crimson, lavender, sand, cream } = COLORS;
-
-/** Chat, meetings, docs and code flow into one shared context. */
 function RefactoryArt() {
-  const inputs = [
-    { label: "chat", y: 50, color: yellow },
-    { label: "meetings", y: 120, color: crimson },
-    { label: "documents", y: 190, color: lavender },
-    { label: "code", y: 260, color: sand },
-  ];
   return (
-    <svg viewBox="0 0 520 310" role="img" aria-label="Chat, meetings, documents and code flow into one shared context">
-      {inputs.map((n, i) => {
-        const y1 = 125 + i * 20;
-        return (
-          <g key={n.label}>
-            <path d={elbow(135, n.y, i === 0 || i === 3 ? 250 : 220, y1, 370, Math.min(30, Math.abs(y1 - n.y) / 2))} fill="none" stroke={n.color} strokeWidth={13} />
-            <Jack x={124} y={n.y} color={n.color} fill={purple} />
-            <text x={100} y={n.y + 6} textAnchor="end" fill={cream} fontSize={17}>{n.label}</text>
-          </g>
-        );
-      })}
-      <circle cx={412} cy={155} r={62} fill={cream} />
-      <text x={412} y={151} textAnchor="middle" fill={deep} fontSize={18} fontWeight={600}>shared</text>
-      <text x={412} y={172} textAnchor="middle" fill={deep} fontSize={18} fontWeight={600}>context</text>
-    </svg>
+    <pre className="diagram" role="img" aria-label="Chat, meetings, documents and code flow into one shared context">
+      {"     chat "}<C c="gold">○────────╮</C>{"\n"}
+      {"          "}<C c="gold">{"         │"}</C>{"  ╭───────────╮\n"}
+      {" meetings "}<C c="crimson">○────────┤</C>{"  │           │\n"}
+      {"          "}<C c="crimson">{"         │"}</C>{"  │  shared   │\n"}
+      {"          "}{"         "}<C c="ink">├──▸  context  │</C>{"\n"}
+      {"          "}<C c="lavender-ink">{"         │"}</C>{"  │           │\n"}
+      {"documents "}<C c="lavender-ink">○────────┤</C>{"  ╰───────────╯\n"}
+      {"          "}<C c="sand-ink">{"         │"}</C>{"\n"}
+      {"     code "}<C c="sand-ink">○────────╯</C>
+    </pre>
   );
 }
 
-function WorkspaceArt() {
-  return (
-    <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d={elbow(-60, 30, 120, 118, 460)} fill="none" stroke={deep} strokeWidth={14} />
-      <Bundle x0={-60} y0={92} xm={226} y1={18} x1={460} color={cream} />
-      <path d="M-60 64H60" stroke={yellow} strokeWidth={3.5} />
-      <Jack x={71} y={64} color={yellow} fill={lavender} />
-      <Leds x={318} y={96} n={4} colors={[deep, yellow]} />
-    </svg>
-  );
-}
+const WorkspaceArt = () => (
+  <pre className="diagram" aria-hidden="true">
+    <C c="violet">{"╭─ space ─╮"}</C>{"   "}<C c="crimson">{"╭─ space ─╮\n"}</C>
+    <C c="violet">{"│ · · · · │"}</C>{"   "}<C c="crimson">{"│ · · · · │\n"}</C>
+    <C c="violet">{"╰────┬────╯"}</C>{"   "}<C c="crimson">{"╰────┬────╯\n"}</C>
+    <C c="violet">{"     ╰──────"}</C><C c="gold">●</C><C c="crimson">{"──────╯\n"}</C>
+    <C c="gold">{"          project"}</C>
+  </pre>
+);
 
-function StudyArt() {
-  return (
-    <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d={elbow(-60, 118, 180, 34, 460)} fill="none" stroke={cream} strokeWidth={14} />
-      <Leds x={60} y={84} n={8} colors={[purple, crimson]} />
-      <Leds x={98} y={84} n={5} colors={[purple, crimson]} />
-      <Leds x={22} y={84} n={3} colors={[purple, crimson]} />
-      <path d="M251 90H460" stroke={purple} strokeWidth={3.5} />
-      <Jack x={240} y={90} color={purple} fill={sand} />
-    </svg>
-  );
-}
+const StudyArt = () => (
+  <pre className="diagram" aria-hidden="true">
+    <C c="crimson">{" ╭───────╮   ╭───────╮\n │       │   │       │\n"}</C>
+    <C c="gold">{"─┼───────"}</C>●<C c="gold">{"───┼───────"}</C>●<C c="gold">{"───▸\n"}</C>
+    <C c="violet">{" │       │   │       │\n ╰───────╯   ╰───────╯"}</C>
+  </pre>
+);
 
 export default function Projects() {
   return (
     <div className="projects">
-      <article className="project refactory">
+      <article className="project wide">
         <div>
-          <p className="state">In use at Raid Guild and DAOhaus</p>
+          <p className="state"><i style={{ background: "var(--green)" }} aria-hidden="true" />In use at Raid Guild and DAOhaus</p>
           <h3>The Refactory</h3>
           <p>
             A community&rsquo;s knowledge is scattered across chat, meetings, documents and code. The Refactory brings it into one place a group can search and own. AI agents help with requests and drafts, and people approve anything that matters.
@@ -73,10 +52,10 @@ export default function Projects() {
         </div>
         <RefactoryArt />
       </article>
-      <article className="project workspace">
+      <article className="project">
         <WorkspaceArt />
         <div>
-          <p className="state">In development</p>
+          <p className="state"><i style={{ background: "var(--gold)" }} aria-hidden="true" />In development</p>
           <h3>Superprism workspace</h3>
           <p>
             A place for distributed teams to work with AI together. Separate spaces keep unrelated work from mixing, and the group chooses what to keep.
@@ -84,10 +63,10 @@ export default function Projects() {
           <p className="links"><a href="https://superprism.io/">Visit Superprism</a></p>
         </div>
       </article>
-      <article className="project study">
+      <article className="project">
         <StudyArt />
         <div>
-          <p className="state">Starts January 2027</p>
+          <p className="state"><i style={{ background: "var(--violet)" }} aria-hidden="true" />Starts January 2027</p>
           <h3>A study of our own process</h3>
           <p>
             Can three people produce useful knowledge without a manager or a fixed plan? We&rsquo;re running the experiment on ourselves and releasing the process as we go.
