@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Rubik } from "next/font/google";
+import { Red_Hat_Mono, Rubik } from "next/font/google";
 import Link from "next/link";
 import AsciiTransition from "@/components/AsciiTransition";
+import CommandBar from "@/components/CommandBar";
 import Header from "@/components/Header";
 import Logo from "@/components/Logo";
 import { THEME_SCRIPT } from "@/lib/theme";
+import { getPosts } from "@/lib/journal";
 import { NAV, SITE, SOCIAL } from "@/lib/site";
 import "./globals.css";
 
 const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" });
-const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const mono = Red_Hat_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#130c26" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const [latest] = getPosts();
   return (
     <html lang="en" className={`${rubik.variable} ${mono.variable}`} data-scroll-behavior="smooth" data-theme="dark" suppressHydrationWarning>
       <head>
@@ -43,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {SOCIAL.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           </nav>
         </footer>
+        <CommandBar latest={latest && { slug: latest.slug, title: latest.title }} />
       </body>
     </html>
   );

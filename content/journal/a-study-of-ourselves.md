@@ -1,6 +1,6 @@
 ---
 title: "Digest 00: A study of ourselves"
-summary: How three people plan to work apart, meet every two weeks and publish what they learn. This is the shape each digest will take.
+summary: How a self-governing team plans to work apart, meet every two weeks and publish what they learn. This is the shape each digest will take.
 date: 2026-12-20
 kind: Digest
 sample: true
@@ -10,7 +10,7 @@ Every two weeks we’ll share what we tried, what we learned and what we need. T
 
 ## What we’re trying
 
-Each of us follows our own direction for two weeks. Then we meet, compare notes and publish what holds up. We want to know whether a small group can produce useful knowledge this way without a manager or a fixed plan.
+Each of us follows our own direction for two weeks. Then we meet, compare notes and publish what holds up. We want to know whether a small group can produce useful knowledge by trusting each other to follow separate paths.
 
 ## What we’ll watch
 
@@ -18,7 +18,7 @@ Whether each meeting leaves us with something new to work from. If the process i
 
 ## What we need
 
-Other groups to compare notes with. If yours works without a boss, or is trying to, [tell us how it’s going](/#contact).
+Other groups to compare notes with. If yours is self-governing, or trying to be, [tell us how it’s going](/#contact).
 
 ## Next
 

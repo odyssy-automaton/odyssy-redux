@@ -33,6 +33,12 @@ The homepage shows the three newest entries. The index, cover art, RSS feed and 
 
 ## Contact form
 
-Messages go to ctrl@odyssy.io through [Resend](https://resend.com). Set the variables in `.env.example` on the host (or in `.env.local`), using a sender on a domain verified in Resend. Until then the form shows visitors the email address instead.
+Messages go to ctrl@odyssy.io through [Resend](https://resend.com). Set the variables in `.env.example` on the host (or in `.env.local`), using a sender on a domain verified in Resend. Until then the form tells visitors it isn't available. The address itself is never shown on the site.
 
 There is no rate limiting beyond a hidden spam-trap field.
+
+## The `terminal` branch
+
+This branch is an alternative look for review: framed sections, monospace headings and a command bar, with the same images as `main`.
+
+`components/CommandBar.tsx` is the bar at the bottom. Add a phrase to `actions` to teach it a new destination. Keep everything it does reachable by clicking too.

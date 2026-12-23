@@ -7,9 +7,11 @@ import Network from "@/components/Network";
 import PostCard from "@/components/PostCard";
 import Process from "@/components/Process";
 import Projects from "@/components/Projects";
+import { ContactArt } from "@/components/SectionArt";
+import Team from "@/components/Team";
 import { HISTORY } from "@/lib/history";
 import { getPosts } from "@/lib/journal";
-import { COLORS, SITE } from "@/lib/site";
+import { COLORS } from "@/lib/site";
 
 /** Picks up the two cables that leave the bottom of the hero. Coordinates match the hero animation's canvas. */
 function HeroCables() {
@@ -27,10 +29,10 @@ function HeroCables() {
 }
 
 const FIGURES = [
-  { value: "4,000+", label: "DAOs launched through DAOhaus", date: "Dec 2026", color: COLORS.purple },
-  { value: "$416M", label: "moved through those DAOs", date: "Sep 2022", color: COLORS.crimson },
-  { value: "$1.6M+", label: "directed to projects and events by MetaCartel and Public Nouns", date: "to 2026", color: COLORS.lavender },
-  { value: "10 years", label: "of the same three people, working without a boss", date: "since 2016", color: COLORS.yellow },
+  { value: "4,000+", label: "DAOs launched with our systems", date: "Dec 2026", color: "var(--violet)" },
+  { value: "$416M", label: "moved through those DAOs", date: "Sep 2022", color: "var(--crimson)" },
+  { value: "$1.6M+", label: "given out by grant organizations we initiated", date: "to 2026", color: "var(--lavender-ink)" },
+  { value: "40+", label: "protocols, projects and organizations built", date: "over 10+ years", color: "var(--gold)" },
 ];
 
 export default function Home() {
@@ -38,40 +40,50 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <section className="overview">
-        <HeroCables />
-        <div className="wrap">
-          <h2 className="statement">We build the simplest structures that help groups run themselves.</h2>
+      <div className="cable-run"><HeroCables /></div>
+      <section id="about" className="wrap about">
+        <div className="pane">
+          <h2 className="statement">We research and develop sociotechnical systems for <span className="whole">self-organizing</span> networks.<span className="cursor" aria-hidden="true" /></h2>
           <div className="through-line">
             <p>
-              Odyssy is a three-person collective. Since 2016 we&rsquo;ve made tools and organizations that let people work together without a central boss.
+              For over ten years, we&rsquo;ve worked together within and across many networks. We build systems and tools that let distributed groups run themselves in pursuit of shared goals, balancing consensus and autonomy. Along the way we&rsquo;ve stayed deeply grounded in our communities, which gives our theses a much-needed check.
             </p>
-            <p>
-              Our early tools helped groups decide and act: the vote, the shared fund, the payment. They also showed us how much depends on what a group understands together. That&rsquo;s what we&rsquo;re building now, with AI that belongs to the group using it.
-            </p>
+            <p className="span-of-work">From decentralized governance systems to collaborative AI, and the intersections between.</p>
           </div>
+          <p className="jump">
+            <a className="pill" href="#projects">View projects <span aria-hidden="true">→</span></a>
+            <a className="pill" href="#history">View history <span aria-hidden="true">→</span></a>
+            <Link className="pill" href="/journal">View our research journal <span aria-hidden="true">→</span></Link>
+          </p>
+        </div>
+        <div className="pane">
           <Network />
+        </div>
+        <div className="pane">
           <dl className="figures">
             {FIGURES.map((f) => (
-              <div key={f.value} style={{ borderColor: f.color }}>
+              <div key={f.value} style={{ color: f.color }}>
                 <dt>{f.label} <span>{f.date}</span></dt>
                 <dd>{f.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="credit">Figures cover each project as a whole. We co-founded them and built them with many other people.</p>
+          <p className="credit">Figures cover DAOhaus, MetaCartel and Public Nouns as a whole. We started and built them with many other people.</p>
         </div>
       </section>
 
-      <section id="projects" className="wrap section">
-        <h2>Current projects</h2>
+      <section id="projects" className="wrap section pane">
+        <div className="section-head">
+          <h2>Current projects</h2>
+          <p>A selection of projects currently underway.</p>
+        </div>
         <Projects />
       </section>
 
-      <section id="journal" className="wrap section">
+      <section id="journal" className="wrap section pane">
         <div className="section-head">
           <h2>Research journal</h2>
-          <p>Every two weeks we publish what we tried and what we learned, free for anyone to use.</p>
+          <p>Follow along with our latest research, published every two weeks and free for anyone to use.</p>
           <Link className="pill" href="/journal">See all entries</Link>
         </div>
         <div className="posts">
@@ -79,34 +91,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="history" className="history-section">
-        <div className="wrap">
+      <section id="history" className="wrap section pane history-section">
           <div className="section-head">
-            <h2>Ten years of self-organizing</h2>
-            <p>Each project started with a coordination problem of our own. When one outgrew us, we shared the ownership and took what we learned into the next.</p>
+            <h2>Our history</h2>
+            <p>Each project began with a coordination problem we were living with. The best ones outgrew us: their communities took ownership, and we took the lesson into the next.</p>
           </div>
-        </div>
-        <History art={HISTORY.map((h) => <HistoryArt key={h.id} id={h.id} />)} />
+          <History art={HISTORY.map((h) => <HistoryArt key={h.id} id={h.id} />)} />
       </section>
 
-      <section id="process" className="process-section">
-        <div className="wrap">
+      <section id="process" className="wrap section pane">
           <div className="section-head">
             <h2>How we work</h2>
             <p>
-              Our process is designed as a study in extitutional knowledge production: how people learn and make things together through relationships, outside formal roles and institutions. It informs our work, and we&rsquo;ll be open-sourcing it along the way.
+              Each of us is embedded in other networks today, including Raid Guild, The Open Machine and the DWeb community. Years of working together have built the trust to follow our own paths, sync regularly and share what we learn. Our process is designed as a study in extitutional knowledge production (how people learn and make things through relationships, outside formal institutions), and we&rsquo;ll open source it along the way.
             </p>
           </div>
           <Process />
-        </div>
       </section>
 
-      <section id="contact" className="contact-section">
-        <div className="wrap">
+      <section id="team" className="wrap section pane">
+        <div className="section-head">
+          <h2>Who we are</h2>
+          <p>We&rsquo;re a self-governing team. Each of us leads in our own areas, the roles overlap, and we share credit for the work.</p>
+        </div>
+        <Team />
+      </section>
+
+      <section id="contact" className="wrap section pane contact-section">
+        <h2>Make contact</h2>
+        <div className="contact-grid">
           <div>
-            <h2>Make contact</h2>
             <p>Want to try our tools with your group, fund the research or compare notes? Tell us what you&rsquo;re working on.</p>
-            <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <ContactArt />
           </div>
           <ContactForm />
         </div>

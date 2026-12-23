@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { SITE } from "@/lib/site";
 
 export default function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -22,7 +21,7 @@ export default function ContactForm() {
       setState("sent");
     } catch (err) {
       const reason = err instanceof Error && err.message && !(err instanceof TypeError) ? err.message : "";
-      setError(reason || `Your message didn't send. Try again, or email ${SITE.email}.`);
+      setError(reason || `Your message didn't send. Please try again in a moment.`);
       setState("idle");
     }
   }

@@ -7,6 +7,7 @@ export default function History({ art }: { art: React.ReactNode[] }) {
   const track = useRef<HTMLOListElement>(null);
   const rail = useRef<HTMLOListElement>(null);
   const [current, setCurrent] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
   const last = HISTORY.length - 1;
 
   const go = (i: number) => {
@@ -24,6 +25,20 @@ export default function History({ art }: { art: React.ReactNode[] }) {
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Links such as /#history-gittron open that slide.
+  useEffect(() => {
+    const open = () => {
+      const i = HISTORY.findIndex((h) => location.hash === `#history-${h.id}`);
+      if (i < 0) return;
+      const el = track.current!;
+      el.scrollTo({ left: i * el.clientWidth, behavior: "instant" });
+      box.current!.scrollIntoView();
+    };
+    open();
+    addEventListener("hashchange", open);
+    return () => removeEventListener("hashchange", open);
+  }, []);
+
   useEffect(() => {
     const el = rail.current!;
     const stop = el.children[current] as HTMLElement;
@@ -33,6 +48,7 @@ export default function History({ art }: { art: React.ReactNode[] }) {
   return (
     <div
       className="slideshow"
+      ref={box}
       role="group"
       aria-roledescription="carousel"
       aria-label="Odyssy history"

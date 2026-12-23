@@ -59,14 +59,15 @@ function Spiral() {
       className="spiral"
       viewBox="50 30 850 750"
       role="img"
-      aria-label="An upward spiral of three strands. In each turn the strands diverge, then converge at a point where work is published. Each turn is wider and carries more than the one below."
+      aria-label="An upward spiral of three strands that starts from a converge. In each turn the strands diverge, then converge again at a point where work is published. Each turn is wider and carries more than the one below."
     >
       <g fill="none" strokeWidth={11} strokeLinecap="round">
         {turns.map((i) => <g key={i}>{strand(i + 0.5, i + 1, true)}</g>)}
         {turns.map((i) => <g key={i}>{strand(i, i + 0.5, false)}</g>)}
       </g>
       {turns.map((i) => [-1, 0, 1].map((j) => <Bits key={`${i}${j}`} turn={i} j={j} />))}
-      <circle cx={at(0, 0)[0]} cy={at(0, 0)[1]} r={13} fill="var(--panel)" stroke="var(--ink)" strokeWidth={6} />
+      <circle cx={at(0, 0)[0]} cy={at(0, 0)[1]} r={19} fill="var(--ink)" />
+      <text x={at(0, 0)[0] + 34} y={at(0, 0)[1] + 9} fill="var(--ink)" fontWeight={600}>Converge</text>
       {nodes.map(([x, y], i) => (
         <g key={i}>
           <path d={`M${x} ${y}H${x + 116}`} stroke="var(--ink)" strokeWidth={4} />
@@ -88,16 +89,16 @@ export default function Process() {
     <div className="process">
       <ol className="steps">
         <li>
-          <h3>Diverge</h3>
-          <p>For two weeks, each of us follows our own direction: building, writing and testing ideas with real people.</p>
+          <h3>Converge</h3>
+          <p>We start together. Everyone shares what they&rsquo;ve tried, what they&rsquo;ve learned and what they need, and leaves with new bits from the others.</p>
         </li>
         <li>
-          <h3>Converge</h3>
-          <p>We meet and put what we found on the table. Everyone leaves with new bits from the others to work into their next turn.</p>
+          <h3>Diverge</h3>
+          <p>We trust each other to follow our own goals, inside the networks we&rsquo;re each part of, and do the work that matters to us.</p>
         </li>
         <li>
           <h3>Publish</h3>
-          <p>What we learned goes in the journal, free for anyone to use. Then we go around again, starting from higher up.</p>
+          <p>We converge again, and everything that isn&rsquo;t private goes out as public research. The next turn starts from higher up.</p>
         </li>
       </ol>
       <Spiral />
