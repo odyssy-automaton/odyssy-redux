@@ -14,3 +14,13 @@ const svg = fs
 export default function Logo() {
   return <span className="logo-art" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
+
+/** The mark on its own, in fixed colors for dark backgrounds. */
+export function Emblem() {
+  const mark = svg
+    .replace(/viewBox="[^"]*"/, 'viewBox="0 0 432 499"')
+    .replaceAll("var(--ink)", "#fbfbf8")
+    .replaceAll("var(--violet)", "#9a77e6")
+    .replaceAll("lg-", "em-");
+  return <div className="emblem" dangerouslySetInnerHTML={{ __html: mark }} />;
+}

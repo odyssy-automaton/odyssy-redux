@@ -2,8 +2,10 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HISTORY } from "@/lib/history";
-import { SITE } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
+
+/** Drops accents, so "pokemol" finds PokéMol. */
+const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 type Reply = { text: string; tries?: string[] };
 type Action = { words: RegExp; run: () => Reply };
@@ -43,7 +45,7 @@ export default function CommandBar({ latest }: { latest?: { slug: string; title:
 
   const actions: Action[] = [
     ...HISTORY.filter((h) => h.id !== "odyssy").map((h) => ({
-      words: new RegExp(h.name.replace(/^The /, "").replaceAll(" ", "\\s*"), "i"),
+      words: new RegExp(plain(h.name).replace(/^The /, "").replaceAll(" ", "\\s*"), "i"),
       run: () => (goto(`history-${h.id}`), { text: `${h.name}, ${h.date}. Here it is in our history.` }),
     })),
     { words: /\b(light|dark|theme|mode)\b/i, run: () => ({ text: `Switched to ${toggleTheme()} mode.` }) },
@@ -53,11 +55,11 @@ export default function CommandBar({ latest }: { latest?: { slug: string; title:
       return { text: `Opening “${latest.title}”.` };
     } },
     { words: /\b(journal|research|articles?|posts?|blog|writing|digests?|publish\w*)\b/i, run: () => (router.push("/journal"), { text: "Opening the research journal." }) },
-    { words: /\b(contact|email|hire|fund\w*|invest\w*|donate|message|talk|support|grants?)\b/i, run: () => (goto("contact"), { text: `Send us a note below, or email ${SITE.email}.` }) },
-    { words: /\b(projects?|refactory|workspace|products?|tools?|building|now)\b/i, run: () => (goto("projects"), { text: "Here’s what we’re working on now." }) },
-    { words: /\b(history|past|timeline|founded|started?)\b/i, run: () => (goto("history"), { text: "Ten years, ten stops. Use the arrows or swipe." }) },
+    { words: /\b(contact|email|hire|fund\w*|invest\w*|donate|message|talk|support|grants?)\b/i, run: () => (goto("contact"), { text: "Send us a note with the form." }) },
+    { words: /\b(projects?|refactory|workspace|mindgraphs?|webgraphs?|products?|tools?|building|now)\b/i, run: () => (goto("projects"), { text: "Here’s what we’re working on now." }) },
+    { words: /\b(history|past|timeline|founded|started?)\b/i, run: () => (goto("history"), { text: "More than ten years of work, stop by stop. Use the arrows or swipe." }) },
     { words: /\b(process|method|how)\b/i, run: () => (goto("process"), { text: "Diverge, converge, publish, repeat." }) },
-    { words: /\b(about|who|what|why|odyssy|dekan|sam|ven)\b/i, run: () => (goto("about"), { text: "Odyssy is Dekan Brown, Sam Kuhlmann and Ven Gist. We help groups understand, decide and act together." }) },
+    { words: /\b(about|who|what|why|odyssy|dekan|sam|ven)\b/i, run: () => (goto("about"), { text: "Odyssy is Dekan Brown, Sam Kuhlmann and Ven Gist. We research and build systems for self-organizing networks." }) },
     { words: /\b(home|top|start)\b/i, run: () => (router.push("/"), scrollTo({ top: 0 }), { text: "Back to the top." }) },
     { words: /\b(hi|hello|hey|yo)\b/i, run: () => ({ text: "Hello! Nice to meet you. What would you like to see?", tries: ["about", "projects", "history"] }) },
     { words: /\bsudo\b/i, run: () => ({ text: "No need. Nobody’s in charge here." }) },
@@ -70,7 +72,7 @@ export default function CommandBar({ latest }: { latest?: { slug: string; title:
     if (!asked) return setReply({ text: "Pick one, or type what you’re looking for.", tries: HELP });
     setValue("");
     if (/\b(help|commands?|menu|options)\b|^\?$/i.test(asked)) return setReply({ text: "You can ask for any of these:", tries: HELP });
-    const match = actions.find((a) => a.words.test(asked));
+    const match = actions.find((a) => a.words.test(plain(asked)));
     setReply(match ? match.run() : { text: `I don’t know “${asked.slice(0, 40)}” yet. Try one of these:`, tries: HELP });
   }
 

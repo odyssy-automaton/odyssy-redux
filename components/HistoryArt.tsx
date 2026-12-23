@@ -1,30 +1,13 @@
-import { COLORS } from "@/lib/site";
+import { Emblem } from "./Logo";
 import Prism from "./Prism";
 
-const { deep, purple, yellow, crimson, lavender, sand, cream } = COLORS;
-
-/** A close-up of the logo's own cables, jacks and meters. */
-function OdyssyArt() {
-  const thick = (d: string, color: string) => <path d={d} fill="none" stroke={color} strokeWidth={62} />;
+/** The Moloch III mark over the falling code from daohaus.club/moloch. */
+function MolochArt() {
   return (
     <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid slice">
-      <rect width={1000} height={750} fill={deep} />
-      {thick("M150-40V270a130 130 0 0 0 130 130H470", yellow)}
-      {thick("M830 790V590a130 130 0 0 0-130-130H510", purple)}
-      <g fill="none" stroke={crimson} strokeWidth={15}>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path key={i} d={`M-20 ${70 + i * 34}H590a${190 - i * 34} ${190 - i * 34} 0 0 1 ${190 - i * 34} ${190 - i * 34}V300`} />
-        ))}
-      </g>
-      {thick("M-40 610H1040", lavender)}
-      <path d="M-20 505H250" stroke={sand} strokeWidth={15} />
-      <circle cx={294} cy={505} r={44} fill={deep} stroke={sand} strokeWidth={15} />
-      {[0, 1, 2].map((c) =>
-        Array.from({ length: [6, 8, 4][c] }, (_, i) => (
-          <rect key={`${c}${i}`} x={820 + c * 104 - 20} y={270 - i * 32} width={80} height={14} fill={[yellow, lavender, sand][(c + (i > 3 ? 1 : 0)) % 3]} />
-        )),
-      )}
-      <circle cx={510} cy={450} r={150} fill={deep} stroke={cream} strokeWidth={76} />
+      <rect width={1000} height={750} fill="#000" />
+      <image href="/history/moloch-code.png" x={-300} y={540} width={1600} height={210} preserveAspectRatio="xMidYMax slice" style={{ imageRendering: "pixelated" }} />
+      <image href="/history/moloch-iii.svg" x={255} y={70} width={490} height={421} />
     </svg>
   );
 }
@@ -74,12 +57,13 @@ const photo = (file: string, className?: string) => <img src={`/history/${file}`
 
 export default function HistoryArt({ id }: { id: string }) {
   const art: Record<string, React.ReactNode> = {
-    odyssy: <OdyssyArt />,
-    gittron: photo("gittron.webp"),
+    odyssy: <Emblem />,
+    gittron: photo("gittron-army.webp"),
     metacartel: photo("metacartel.webp"),
+    pokemol: photo("pokemol.svg"),
     daohaus: <DaohausArt />,
     raidguild: <RaidGuildArt />,
-    moloch3: photo("moloch-v3.webp"),
+    moloch3: <MolochArt />,
     publicnouns: photo("public-nouns.png", "pixels"),
     openmachine: photo("open-machine.webp"),
     guildguild: photo("guild-guild.webp"),

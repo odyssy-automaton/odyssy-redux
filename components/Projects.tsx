@@ -1,4 +1,5 @@
 import { COLORS } from "@/lib/site";
+import { MindgraphArt } from "./SectionArt";
 import { Bundle, elbow, Jack, Leds } from "./cables";
 
 const { deep, purple, yellow, crimson, lavender, sand, cream } = COLORS;
@@ -84,13 +85,34 @@ export default function Projects() {
           <p className="links"><a href="https://superprism.io/">Visit Superprism</a></p>
         </div>
       </article>
+      <article className="project machine">
+        <img src="/history/open-machine.webp" alt="" loading="lazy" />
+        <div>
+          <p className="state">Since 2023</p>
+          <h3>The Open Machine</h3>
+          <p>
+            A cultural research studio that brings technologists, theorists, artists and organizers into unlikely alliances. It studies open, ethical ways to coordinate, and turns what it finds into books, zines, essays and gatherings.
+          </p>
+          <p className="links"><a href="https://theopenmachine.net/">Visit The Open Machine</a></p>
+        </div>
+      </article>
+      <article className="project mindgraphs">
+        <MindgraphArt />
+        <div>
+          <p className="state">In development</p>
+          <h3>Mindgraphs</h3>
+          <p>
+            A peer-to-peer way to discover and exchange minds: the knowledge gardens people and groups tend. It&rsquo;s built on webgraphs, the successor to webrings, where everyone picks their own links and nobody owns the map.
+          </p>
+        </div>
+      </article>
       <article className="project study">
         <StudyArt />
         <div>
           <p className="state">Starts January 2027</p>
           <h3>A study of our own process</h3>
           <p>
-            Can three people produce useful knowledge without a manager or a fixed plan? We&rsquo;re running the experiment on ourselves and releasing the process as we go.
+            How does a self-governing team turn separate paths into shared knowledge? We&rsquo;re making our own process the experiment, and open sourcing it as we go.
           </p>
           <p className="links"><a href="#process">See how it works</a></p>
         </div>

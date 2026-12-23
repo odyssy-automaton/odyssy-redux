@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   const { RESEND_API_KEY, CONTACT_FROM } = process.env;
   if (!RESEND_API_KEY || !CONTACT_FROM) {
     console.error("Contact form: RESEND_API_KEY or CONTACT_FROM is not set");
-    return fail(`The form isn't available right now. Email us at ${SITE.email}.`, 503);
+    return fail(`The form isn't available right now. Please try again later.`, 503);
   }
 
   try {
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
   } catch (err) {
     console.error("Contact form:", err);
-    return fail(`Your message didn't send. Try again, or email ${SITE.email}.`, 502);
+    return fail(`Your message didn't send. Please try again in a moment.`, 502);
   }
   return Response.json({ ok: true });
 }

@@ -3,7 +3,7 @@ export const SITE = {
   name: "Odyssy",
   email: "ctrl@odyssy.io",
   description:
-    "We build the simplest structures that help groups understand, decide and act together. Ten years of tools for self-organizing, now with collaborative AI.",
+    "We research and develop sociotechnical systems for self-organizing networks, from decentralized governance to collaborative AI.",
 };
 
 export const NAV = [

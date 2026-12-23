@@ -24,7 +24,7 @@
   --bar: 60px;
   --hero-h: max(520px, calc(100svh - var(--header) - var(--bar)));
   /* One unit of the hero animation's 2280 × 1060 canvas, as it is scaled on screen. */
-  --u: max(calc(105vw / 2280), calc(var(--hero-h) * 1.05 / 1060));
+  --u: max(calc(130vw / 2280), calc(var(--hero-h) * 1.3 / 1060));
   --mono: var(--font-mono), ui-monospace, Menlo, monospace;
   --radius: 14px;
 }
@@ -105,11 +105,11 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 
 /* Hero */
 .hero { position: relative; height: var(--hero-h); overflow: hidden; display: grid; place-items: center; }
-.hero-stage { position: absolute; inset: -2.5%; pointer-events: none; }
+.hero-stage { position: absolute; inset: -15%; /* 130%, matching --u */ pointer-events: none; }
 .hero-stage svg { display: block; }
 .hero-mark { position: relative; text-align: center; transform: translateY(calc(6 * var(--u))); }
-.hero-mark img { display: block; width: calc(295 * var(--u)); height: auto; margin-inline: auto; }
-.hero-mark p { margin-top: calc(24 * var(--u)); font-size: calc(25 * var(--u)); line-height: 1.25; text-transform: uppercase; color: var(--soft); }
+.hero-mark img { display: block; width: calc(228 * var(--u)); height: auto; margin-inline: auto; }
+.hero-mark p { margin-top: calc(20 * var(--u)); letter-spacing: .04em; font-size: calc(19 * var(--u)); line-height: 1.25; text-transform: uppercase; color: var(--soft); }
 
 /* About */
 .cable-run { overflow-x: clip; }
@@ -144,6 +144,21 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 .figures dt span { display: block; font: 400 .875rem/1.6 var(--mono); color: var(--soft); }
 .credit { margin-top: 24px; font-size: 1rem; color: var(--soft); }
 
+.span-of-work { font: 500 clamp(1.125rem, 1.6vw, 1.3rem)/1.5 var(--mono); color: var(--gold); }
+.whole { white-space: nowrap; }
+.jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 3vw, 40px); }
+.views { display: flex; gap: 8px; margin-bottom: 24px; }
+.views button { background: none; border: 2px solid var(--line); border-radius: 10px; padding: 6px 16px; font: 500 1rem/1.4 var(--mono); }
+.views button:hover { border-color: var(--ink); }
+.views [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.ooda { display: block; width: 100%; height: auto; max-height: 560px; }
+.ooda text { fill: var(--ink); font-family: var(--mono); font-weight: 600; font-size: 21px; }
+.ooda .stage { font-size: 29px; }
+.ooda .path-label { fill: var(--soft); font-size: 18px; }
+.fade { transition: opacity .35s; }
+.neural canvas { display: block; width: 100%; height: clamp(380px, 46vw, 580px); touch-action: pan-y; }
+.neural figcaption { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-top: 16px; color: var(--soft); }
+
 /* Projects */
 .projects { display: grid; gap: 24px; }
 .project { border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
@@ -159,6 +174,9 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 .refactory svg { padding: 0 20px 24px; align-self: center; }
 .workspace { background: var(--lavender); color: var(--deep); }
 .study { background: var(--sand); color: var(--deep); }
+.machine { background: #0b0a12; color: var(--cream); }
+.machine img { display: block; width: 100%; aspect-ratio: 400 / 150; object-fit: cover; }
+.mindgraphs { background: var(--yellow); color: var(--deep); }
 .workspace a, .study a { text-decoration-color: var(--deep); }
 
 /* Journal */
@@ -186,7 +204,11 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 .art { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #0c1f1e; }
 .art > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .art .pixels { image-rendering: pixelated; }
-.art-moloch3 > * { object-position: 62% 40%; }
+.art .emblem { background: #1d1438; }
+.art .emblem { display: grid; place-items: center; }
+.emblem svg { display: block; height: 82%; aspect-ratio: 432 / 499; }
+.art-pokemol { background: var(--yellow); }
+.art-pokemol > img { object-fit: contain; padding: 5%; }
 .slide-text { align-self: center; padding: 28px 20px 32px; }
 .when { font: 500 1rem/1.5 var(--mono); }
 .slide-text h3 { font-size: clamp(2rem, 3.9vw, 3.5rem); letter-spacing: -0.06em; line-height: 1; margin: 10px 0 20px; }
@@ -200,7 +222,7 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 .slide-controls > button svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .rail { position: relative; flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
-.rail li { flex: 1 0 104px; position: relative; }
+.rail li { flex: 1 0 96px; position: relative; }
 .rail li::before { content: ""; position: absolute; top: 17px; height: 6px; left: -50%; width: 100%; background: var(--line); }
 .rail li:first-child::before { display: none; }
 .rail li.past::before { background: var(--c); }
@@ -223,8 +245,13 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 
 /* Contact */
 .contact-grid { display: grid; gap: 40px 80px; }
-.contact-section p { margin-top: 18px; max-width: 44ch; }
-.contact-form { display: grid; gap: 20px; }
+.contact-section p { max-width: 44ch; }
+.contact-section .form-error { margin: 0; }
+.contact-grid > div { display: grid; gap: 28px; align-content: start; }
+.contact-art { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.ping { transform-box: fill-box; transform-origin: center; animation: ping 3.2s ease-in-out infinite; }
+@keyframes ping { 50% { transform: scale(1.5); } }
+.contact-form { display: grid; gap: 20px; align-content: start; }
 .contact-form label { display: grid; gap: 8px; font: 500 1rem/1.4 var(--mono); }
 .contact-form input, .contact-form textarea {
   font: inherit; font-weight: 400; color: var(--ink); background: var(--panel); width: 100%;
@@ -307,6 +334,9 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
 }
 @media (max-width: 760px) {
   .spiral text { font-size: 36px; }
+  .ooda text { font-size: 25px; }
+  .ooda .stage { font-size: 38px; }
+  .ooda .path-label { font-size: 25px; }
   .command kbd { display: none; }
   :root { --header: 64px; }
   .logo-art svg { height: 44px; }
@@ -323,5 +353,5 @@ svg text { font-family: var(--font-rubik), system-ui, sans-serif; }
   * { transition: none !important; }
   .signal, .motion-toggle { display: none; }
   .still { display: inline; }
-  .cursor { animation: none; }
+  .cursor, .ping { animation: none; }
 }

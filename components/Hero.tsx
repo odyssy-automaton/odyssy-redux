@@ -66,12 +66,11 @@ export default function Hero() {
           <img src="/img/odyssy__logo--type--standard.svg" alt="Odyssy" width={918} height={283} />
         </h1>
         <p>
-          Understand
+          Decentralized
           <br />
-          decide <span aria-hidden="true">+</span>
-          <span className="sr-only">and</span> act
+          Autonomous
           <br />
-          together
+          Organism
         </p>
       </div>
     </section>
