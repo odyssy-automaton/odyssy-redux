@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { gold, isLight, MONO, Sheet, violet } from "@/lib/ascii";
 import { COLORS } from "@/lib/site";
 
 const MODES = [
@@ -8,19 +7,19 @@ const MODES = [
     name: "Understand",
     text: "Build a shared picture of what is going on and what matters.",
     work: "Superprism, our work now",
-    rule: "Each letter finds its neighbors and links up.",
+    rule: "Each dot finds its neighbors and links up.",
   },
   {
     name: "Decide",
     text: "Turn many views into a choice the group accepts.",
     work: "DAOhaus, Moloch v3",
-    rule: "Each letter listens to its neighbors until they agree on a color.",
+    rule: "Each dot listens to its neighbors until they agree on a color.",
   },
   {
     name: "Act",
     text: "Put people and resources behind that choice.",
     work: "Raid Guild, MetaCartel, Public Nouns",
-    rule: "Each letter matches its neighbors’ direction, and the group moves as one.",
+    rule: "Each dot matches its neighbors’ direction, and the group moves as one.",
   },
 ];
 
@@ -106,40 +105,31 @@ class Swarm {
     // Once everyone agrees, hold the moment, then start a new question.
     if (mode === 1 && dots.every((d) => d.hue === dots[0].hue) && ++this.agreedFor > 180) this.mixHues();
   }
-  /** Links become slashes and dashes, dots become letters. */
   draw(ctx: CanvasRenderingContext2D) {
     const { dots } = this;
-    const sheet = new Sheet(ctx, this.w, this.h, 8, 15);
-    const hues = [violet(), gold(), COLORS.crimson, isLight() ? "#6f66ad" : COLORS.lavender, isLight() ? "#8b7c5e" : COLORS.sand];
-    sheet.clear();
-    const used = new Set<number>();
+    const light = document.documentElement.dataset.theme === "light";
+    const hues = light ? HUES : ["#8a63d8", ...HUES.slice(1)];
+    const paper = light ? COLORS.cream : "#130c26";
+    ctx.clearRect(0, 0, this.w, this.h);
+    ctx.lineWidth = 1.75;
     for (let i = 0; i < dots.length; i++) {
       for (let j = i + 1; j < dots.length; j++) {
         const a = dots[i], b = dots[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy);
-        if (d > REACH * 0.8) continue;
-        ctx.globalAlpha = Math.min(0.9, (1 - d / REACH) * 2.2) * Math.min(a.link, b.link);
-        const lean = Math.abs(dy) / (Math.abs(dx) || 0.01);
-        const char = lean < 0.45 ? "-" : lean > 2.6 ? "|" : dx * dy > 0 ? "\\" : "/";
-        const steps = Math.ceil(d / 7);
-        for (let s = 1; s < steps; s++) {
-          const x = Math.floor((a.x + (dx * s) / steps) / 8), y = Math.floor((a.y + (dy * s) / steps) / 15);
-          const id = y * 1000 + x;
-          if (used.has(id)) continue;
-          used.add(id);
-          sheet.put(x, y, char, hues[a.hue]);
-        }
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d > REACH * 0.85) continue;
+        ctx.globalAlpha = Math.min(1, (1 - d / REACH) * 2) * Math.min(a.link, b.link);
+        ctx.strokeStyle = hues[a.hue];
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
     }
     ctx.globalAlpha = 1;
-    ctx.font = `700 21px ${MONO}`;
-    const paper = isLight() ? COLORS.cream : "#130c26";
     dots.forEach((d, i) => {
-      ctx.fillStyle = paper;
-      ctx.beginPath(); ctx.arc(d.x, d.y, 9, 0, 7); ctx.fill();
-      ctx.fillStyle = hues[d.hue];
-      ctx.fillText(i % 6 === 0 ? "@" : i % 3 === 0 ? "O" : "o", d.x, d.y);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, i % 6 === 0 ? 8 : 5, 0, 7);
+      ctx.fillStyle = i % 3 === 0 ? paper : hues[d.hue];
+      ctx.strokeStyle = hues[d.hue];
+      ctx.lineWidth = 3;
+      ctx.fill(); ctx.stroke();
     });
   }
 }
@@ -229,7 +219,7 @@ export default function Network() {
       <div className="modes" role="group" aria-label="What a self-organizing group does">
         {MODES.map((m, i) => (
           <button key={m.name} type="button" aria-pressed={mode === i} onClick={() => { setMode(i); setPicked(true); }}>
-            <span className="mode-jack" aria-hidden="true">{mode === i ? "●" : "○"}</span>
+            <span className="mode-jack" aria-hidden="true" />
             <strong>{m.name}</strong>
             <span>{m.text}</span>
             <small>{m.work}</small>
@@ -237,7 +227,7 @@ export default function Network() {
         ))}
       </div>
       <figure>
-        <canvas ref={canvas} onPointerMove={point} onPointerLeave={release} onPointerUp={release} role="img" aria-label={`Animated letters. ${MODES[mode].rule}`} />
+        <canvas ref={canvas} onPointerMove={point} onPointerLeave={release} onPointerUp={release} role="img" aria-label={`Animated dots. ${MODES[mode].rule}`} />
         <figcaption>
           <span>{MODES[mode].rule} Nobody is in charge.</span>
           <button type="button" className="motion-toggle" onClick={() => setPaused((p) => !p)}>

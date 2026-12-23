@@ -9,7 +9,22 @@ import Process from "@/components/Process";
 import Projects from "@/components/Projects";
 import { HISTORY } from "@/lib/history";
 import { getPosts } from "@/lib/journal";
-import { SITE } from "@/lib/site";
+import { COLORS, SITE } from "@/lib/site";
+
+/** Picks up the two cables that leave the bottom of the hero. Coordinates match the hero animation's canvas. */
+function HeroCables() {
+  return (
+    <svg className="hero-cables" viewBox="0 0 2280 200" aria-hidden="true">
+      <path d="M1221-4V60a50 50 0 0 1-50 50H-900" fill="none" stroke="var(--violet)" strokeWidth={18} />
+      <g fill="none" stroke={COLORS.sand} strokeWidth={4}>
+        {[0, 1, 2, 3, 4].map((i) => {
+          const r = 60 - i * 9.4;
+          return <path key={i} d={`M${1311.5 + i * 9.4}-4V${146.6 - i * 9.4 - r}a${r} ${r} 0 0 0 ${r} ${r}H3200`} />;
+        })}
+      </g>
+    </svg>
+  );
+}
 
 const FIGURES = [
   { value: "4,000+", label: "DAOs launched through DAOhaus", date: "Dec 2026", color: "var(--violet)" },
@@ -23,6 +38,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <div className="cable-run"><HeroCables /></div>
       <section id="about" className="wrap about">
         <div className="pane">
           <h2 className="statement">We build the simplest structures that help groups run themselves.<span className="cursor" aria-hidden="true" /></h2>
@@ -62,9 +78,9 @@ export default function Home() {
           <p>Every two weeks we publish what we tried and what we learned, free for anyone to use.</p>
           <Link className="pill" href="/journal">See all entries</Link>
         </div>
-        <ul className="posts">
+        <div className="posts">
           {posts.map((p) => <PostCard key={p.slug} post={p} />)}
-        </ul>
+        </div>
       </section>
 
       <section id="history" className="wrap section pane history-section">
@@ -72,7 +88,7 @@ export default function Home() {
             <h2>Ten years of self-organizing</h2>
             <p>Each project started with a coordination problem of our own. When one outgrew us, we shared the ownership and took what we learned into the next.</p>
           </div>
-          <History art={HISTORY.map((h) => <HistoryArt key={h.id} id={h.id} name={h.name} />)} />
+          <History art={HISTORY.map((h) => <HistoryArt key={h.id} id={h.id} />)} />
       </section>
 
       <section id="process" className="wrap section pane">

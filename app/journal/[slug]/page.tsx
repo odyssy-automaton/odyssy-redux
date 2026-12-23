@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pipes } from "@/components/cables";
+import { Cover } from "@/components/cables";
 import { formatDate, getPost, getPosts, renderBody } from "@/lib/journal";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,7 +29,7 @@ export default async function PostPage({ params }: Props) {
   const next = posts[index + 1] ?? posts[0];
   return (
     <article className="post">
-      <Pipes slug={post.slug} cols={220} rows={8} count={6} />
+      <div className="post-cover"><Cover slug={post.slug} index={post.index} /></div>
       <header>
         <p className="meta">
           <span>{post.kind}</span>
