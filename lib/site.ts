@@ -11,6 +11,7 @@ export const NAV = [
   { href: "/journal", label: "Journal" },
   { href: "/#history", label: "History" },
   { href: "/#process", label: "Process" },
+  { href: "/#team", label: "Team" },
   { href: "/#contact", label: "Contact" },
 ];
 

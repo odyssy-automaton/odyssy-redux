@@ -8,6 +8,7 @@ import PostCard from "@/components/PostCard";
 import Process from "@/components/Process";
 import Projects from "@/components/Projects";
 import { ContactArt } from "@/components/SectionArt";
+import Team from "@/components/Team";
 import { HISTORY } from "@/lib/history";
 import { getPosts } from "@/lib/journal";
 import { COLORS } from "@/lib/site";
@@ -106,6 +107,14 @@ export default function Home() {
             </p>
           </div>
           <Process />
+      </section>
+
+      <section id="team" className="wrap section pane">
+        <div className="section-head">
+          <h2>Who we are</h2>
+          <p>We&rsquo;re a self-governing team. Each of us leads in our own areas, the roles overlap, and we share credit for the work.</p>
+        </div>
+        <Team />
       </section>
 
       <section id="contact" className="wrap section pane contact-section">

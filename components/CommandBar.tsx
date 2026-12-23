@@ -59,13 +59,14 @@ export default function CommandBar({ latest }: { latest?: { slug: string; title:
     { words: /\b(projects?|refactory|workspace|mindgraphs?|webgraphs?|products?|tools?|building|now)\b/i, run: () => (goto("projects"), { text: "Here’s what we’re working on now." }) },
     { words: /\b(history|past|timeline|founded|started?)\b/i, run: () => (goto("history"), { text: "More than ten years of work, stop by stop. Use the arrows or swipe." }) },
     { words: /\b(process|method|how)\b/i, run: () => (goto("process"), { text: "Diverge, converge, publish, repeat." }) },
-    { words: /\b(about|who|what|why|odyssy|dekan|sam|ven)\b/i, run: () => (goto("about"), { text: "Odyssy is Dekan Brown, Sam Kuhlmann and Ven Gist. We research and build systems for self-organizing networks." }) },
+    { words: /\b(team|people|who|dekan|sam|ven|brown|kuhlmann|gist)\b/i, run: () => (goto("team"), { text: "Meet Dekan Brown, Sam Kuhlmann and Ven Gist." }) },
+    { words: /\b(about|what|why|odyssy)\b/i, run: () => (goto("about"), { text: "Odyssy is Dekan Brown, Sam Kuhlmann and Ven Gist. We research and build systems for self-organizing networks." }) },
     { words: /\b(home|top|start)\b/i, run: () => (router.push("/"), scrollTo({ top: 0 }), { text: "Back to the top." }) },
     { words: /\b(hi|hello|hey|yo)\b/i, run: () => ({ text: "Hello! Nice to meet you. What would you like to see?", tries: ["about", "projects", "history"] }) },
     { words: /\bsudo\b/i, run: () => ({ text: "No need. Nobody’s in charge here." }) },
   ];
 
-  const HELP = ["about", "projects", "journal", "history", "process", "contact", "latest", "light or dark"];
+  const HELP = ["about", "projects", "journal", "history", "process", "team", "contact", "latest", "light or dark"];
 
   function run(text: string) {
     const asked = text.trim();
