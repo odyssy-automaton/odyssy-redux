@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import type { Entry } from "./archive";
 
 const DIR = path.join(process.cwd(), "content/journal");
 
@@ -50,6 +51,21 @@ export function getPosts(): Post[] {
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((post, i, all) => ({ ...post, index: all.length - 1 - i }));
 }
+
+/** Journal posts in the shape the archive and search use. */
+export const getEntries = (): Entry[] =>
+  getPosts().map((p) => ({
+    id: p.slug,
+    kind: "research",
+    type: p.kind,
+    title: p.title,
+    date: p.date,
+    by: p.author,
+    text: p.summary,
+    links: [{ href: `/journal/${p.slug}`, label: "Read in the journal" }],
+    keywords: "journal",
+    sample: p.sample,
+  }));
 
 export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug);
 

@@ -6,7 +6,7 @@ import CommandBar from "@/components/CommandBar";
 import Header from "@/components/Header";
 import Logo from "@/components/Logo";
 import { THEME_SCRIPT } from "@/lib/theme";
-import { getPosts } from "@/lib/journal";
+import { getEntries, getPosts } from "@/lib/journal";
 import { NAV, SITE, SOCIAL } from "@/lib/site";
 import "./globals.css";
 
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {SOCIAL.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           </nav>
         </footer>
-        <CommandBar latest={latest && { slug: latest.slug, title: latest.title }} />
+        <CommandBar latest={latest && { slug: latest.slug, title: latest.title }} posts={getEntries()} />
       </body>
     </html>
   );
