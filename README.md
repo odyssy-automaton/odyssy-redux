@@ -9,6 +9,16 @@ npm run typecheck
 npm run build && npm start
 ```
 
+## Add to the archive
+
+`lib/archive.ts` holds every project and article. The archive page, the command bar's search and "Current projects" on the homepage all read from it.
+
+- **Add an entry:** copy one in `PROJECTS` or `RESEARCH` and change the words. Put anything else people might search for in `keywords`.
+- **Show a project under "Current projects":** give it an `underway` block, and a picture in `CARDS` in `components/Projects.tsx`.
+- **When a project wraps up:** remove its `underway` block. It stays in the archive.
+
+Journal posts appear in the archive and in search by themselves.
+
 ## Publish a journal entry
 
 1. Copy `content/journal/_template.md` to `content/journal/your-slug.md`. The file name becomes the URL.

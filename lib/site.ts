@@ -7,12 +7,8 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/#projects", label: "Projects" },
+  { href: "/archive", label: "Archive" },
   { href: "/journal", label: "Journal" },
-  { href: "/#history", label: "History" },
-  { href: "/#process", label: "Process" },
-  { href: "/#team", label: "Team" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export const SOCIAL = [

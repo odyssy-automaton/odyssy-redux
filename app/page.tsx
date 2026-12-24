@@ -76,6 +76,7 @@ export default function Home() {
         <div className="section-head">
           <h2>Current projects</h2>
           <p>A selection of projects currently underway.</p>
+          <Link className="pill" href="/archive">See all our work</Link>
         </div>
         <Projects />
       </section>

@@ -1,3 +1,4 @@
+import { UNDERWAY } from "@/lib/archive";
 import { COLORS } from "@/lib/site";
 import { MindgraphArt } from "./SectionArt";
 import { Bundle, elbow, Jack, Leds } from "./cables";
@@ -56,67 +57,34 @@ function StudyArt() {
   );
 }
 
+/** The picture and card style for each project. The words come from lib/archive.ts. */
+const CARDS: Record<string, { style: string; art: React.ReactNode; artLast?: boolean }> = {
+  refactory: { style: "refactory", art: <RefactoryArt />, artLast: true },
+  workspace: { style: "workspace", art: <WorkspaceArt /> },
+  openmachine: { style: "machine", art: <img src="/history/open-machine.webp" alt="" loading="lazy" /> },
+  mindgraphs: { style: "mindgraphs", art: <MindgraphArt /> },
+  study: { style: "study", art: <StudyArt /> },
+};
+
 export default function Projects() {
   return (
     <div className="projects">
-      <article className="project refactory">
-        <div>
-          <p className="state">In use at Raid Guild and DAOhaus</p>
-          <h3>The Refactory</h3>
-          <p>
-            A community&rsquo;s knowledge is scattered across chat, meetings, documents and code. The Refactory brings it into one place a group can search and own. AI agents help with requests and drafts, and people approve anything that matters.
-          </p>
-          <p>Open source, and communities can host it themselves.</p>
-          <p className="links">
-            <a href="https://refactory.superprism.io/">Visit The Refactory</a>
-            <a href="https://superprism.io/research/building-the-ai-enabled-guild">Read how Raid Guild uses it</a>
-          </p>
-        </div>
-        <RefactoryArt />
-      </article>
-      <article className="project workspace">
-        <WorkspaceArt />
-        <div>
-          <p className="state">In development</p>
-          <h3>Superprism workspace</h3>
-          <p>
-            A place for distributed teams to work with AI together. Separate spaces keep unrelated work from mixing, and the group chooses what to keep.
-          </p>
-          <p className="links"><a href="https://superprism.io/">Visit Superprism</a></p>
-        </div>
-      </article>
-      <article className="project machine">
-        <img src="/history/open-machine.webp" alt="" loading="lazy" />
-        <div>
-          <p className="state">Since 2023</p>
-          <h3>The Open Machine</h3>
-          <p>
-            A cultural research studio that brings technologists, theorists, artists and organizers into unlikely alliances. It studies open, ethical ways to coordinate, and turns what it finds into books, zines, essays and gatherings.
-          </p>
-          <p className="links"><a href="https://theopenmachine.net/">Visit The Open Machine</a></p>
-        </div>
-      </article>
-      <article className="project mindgraphs">
-        <MindgraphArt />
-        <div>
-          <p className="state">In development</p>
-          <h3>Mindgraphs</h3>
-          <p>
-            A peer-to-peer way to discover and exchange minds: the knowledge gardens people and groups tend. It&rsquo;s built on webgraphs, the successor to webrings, where everyone picks their own links and nobody owns the map.
-          </p>
-        </div>
-      </article>
-      <article className="project study">
-        <StudyArt />
-        <div>
-          <p className="state">Starts January 2027</p>
-          <h3>A study of our own process</h3>
-          <p>
-            How does a self-governing team turn separate paths into shared knowledge? We&rsquo;re making our own process the experiment, and open sourcing it as we go.
-          </p>
-          <p className="links"><a href="#process">See how it works</a></p>
-        </div>
-      </article>
+      {UNDERWAY.map(({ id, title, underway }) => {
+        const card = CARDS[id] ?? { style: "study", art: <StudyArt /> };
+        const { state, body, links } = underway!;
+        return (
+          <article key={id} className={`project ${card.style}`}>
+            {!card.artLast && card.art}
+            <div>
+              <p className="state">{state}</p>
+              <h3>{title}</h3>
+              {body.map((text) => <p key={text}>{text}</p>)}
+              {links.length > 0 && <p className="links">{links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>}
+            </div>
+            {card.artLast && card.art}
+          </article>
+        );
+      })}
     </div>
   );
 }
