@@ -1,0 +1,9 @@
+# Odyssy
+> Decentralized Autonomous Organism
+
+- [Raid Guild](https://raidguild.org): Decentralized Group of Mercenaries
+- [the Open Machine](https://theopenmachine.net): Philosophical Cultural Research Studio
+- [DAOhaus](https://daohaus.club): Moloch DAO Launcher
+- [Guild Guild](https://guildguild.org): Gathering and Distributing the Means of Guilding
+
+Part of a webgraph: https://webgraphs.net/
